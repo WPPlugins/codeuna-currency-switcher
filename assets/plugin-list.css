@@ -1,0 +1,32 @@
+/* Codeuna Currency Switcher — Plugin List */
+/* Subtle row highlight only — no icons, no badges */
+
+/* Cell tint (must target td/th, not tr, in collapsed tables) */
+.dcs-pl-cell {
+  background: linear-gradient(to right, #f0f7ff 0%, #f8fbff 60%, #fff 100%) !important;
+}
+tr:hover .dcs-pl-cell {
+  background: linear-gradient(to right, #dbeafe 0%, #eff6ff 60%, #f8faff 100%) !important;
+}
+
+/* Blue left-accent stripe */
+.dcs-pl-first {
+  border-left: 3px solid #2563eb !important;
+}
+
+/* Explicitly remove any icon that might be cached */
+#the-list tr[data-slug="codeuna-currency-switcher"] .plugin-title strong {
+  display: inline !important;
+}
+#the-list tr[data-slug="codeuna-currency-switcher"] .plugin-title strong::before,
+#the-list tr[data-slug="codeuna-currency-switcher"] .plugin-title strong::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Settings link — normal weight (all levels) */
+#the-list tr[data-slug="codeuna-currency-switcher"] .row-actions,
+#the-list tr[data-slug="codeuna-currency-switcher"] .row-actions span,
+#the-list tr[data-slug="codeuna-currency-switcher"] .row-actions a {
+  font-weight: 400 !important;
+}

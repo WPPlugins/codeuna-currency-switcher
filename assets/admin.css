@@ -1,0 +1,138 @@
+/* === Codeuna Currency Switcher — Admin === */
+:root{--dcs-primary:#2563eb;--dcs-primary-dark:#1d4ed8;--dcs-primary-bg:#eff6ff;--dcs-success:#10b981;--dcs-danger:#ef4444;--dcs-border:#e2e8f0;--dcs-surface:#f8fafc;--dcs-text:#1e293b;--dcs-muted:#64748b;--dcs-radius:8px;--dcs-shadow:0 1px 3px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.04)}
+
+.dcs-admin{max-width:1500px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+
+/* ── Page header ── */
+.dcs-page-header{display:flex;align-items:center;gap:14px;padding:20px 0 16px;margin-bottom:2px;border-bottom:1px solid var(--dcs-border)}
+.dcs-page-header .dashicons{font-size:28px;width:28px;height:28px;color:var(--dcs-primary);flex-shrink:0;background:var(--dcs-primary-bg);border-radius:10px;padding:8px;box-sizing:content-box}
+.dcs-page-header h1{margin:0;font-size:1.3rem;font-weight:700;color:var(--dcs-text);line-height:1.2}
+.dcs-page-header p{margin:3px 0 0;color:var(--dcs-muted);font-size:12.5px}
+
+/* ── Tabs ── */
+.dcs-admin .nav-tab-wrapper{border-bottom:2px solid var(--dcs-border);margin-bottom:0;padding-bottom:0}
+.dcs-admin .nav-tab{border:none;border-bottom:3px solid transparent;background:transparent;color:var(--dcs-muted);font-size:13px;font-weight:500;padding:11px 17px;margin:0 1px -2px;cursor:pointer;transition:color .15s,border-color .15s;border-radius:0}
+.dcs-admin .nav-tab:hover{color:var(--dcs-primary);background:transparent;border-bottom-color:rgba(37,99,235,.25)}
+.dcs-admin .nav-tab-active{color:var(--dcs-primary)!important;border-bottom:3px solid var(--dcs-primary)!important;background:transparent!important}
+
+/* ── Cards ── */
+.dcs-card{background:#fff;border:1px solid var(--dcs-border);border-radius:10px;padding:22px 24px;margin-top:20px;box-shadow:var(--dcs-shadow)}
+.dcs-card h2{font-size:.975rem;font-weight:600;color:var(--dcs-text);margin:0 0 4px}
+.dcs-card>p:not([class]){color:var(--dcs-muted);font-size:12.5px;margin:0 0 14px}
+.dcs-card .description{color:var(--dcs-muted);font-size:12px}
+.dcs-card code{background:var(--dcs-surface);border:1px solid var(--dcs-border);padding:2px 7px;border-radius:4px;font-size:12.5px;color:var(--dcs-primary);font-family:"SF Mono","Fira Code",monospace}
+.dcs-card hr{border:none;border-top:1px solid var(--dcs-border);margin:12px 0}
+
+/* ── Title row ── */
+.dcs-title{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--dcs-border)}
+
+/* ── Scrollable table wrapper ── */
+.dcs-scroll{overflow:auto;border-radius:var(--dcs-radius);border:1px solid var(--dcs-border)}
+.dcs-scroll table{min-width:1900px;border-collapse:collapse;width:100%}
+.dcs-scroll input,.dcs-scroll select{max-width:140px}
+.dcs-scroll input.tiny{width:58px}
+.dcs-scroll input.rate{width:90px}
+.dcs-scroll td small{display:inline-block;background:var(--dcs-surface);border:1px solid var(--dcs-border);border-radius:4px;padding:1px 5px;font-size:10.5px;color:var(--dcs-muted);margin-top:0}
+
+/* ── Table chrome ── */
+.dcs-scroll table thead tr{background:var(--dcs-surface)}
+.dcs-scroll table th{color:#475569;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;white-space:nowrap;border-bottom:2px solid var(--dcs-border)}
+.dcs-scroll table td{padding:9px 12px;vertical-align:middle;border-bottom:1px solid #f1f5f9}
+.dcs-scroll table tr:last-child td{border-bottom:none}
+.dcs-scroll table tr:hover td{background:#fafbfc}
+/* override WP striped so we control it ourselves */
+.dcs-scroll table.striped>tbody>tr:nth-child(odd)>td,.dcs-scroll table.striped>tbody>tr:nth-child(odd)>th{background:transparent}
+
+/* ── Buttons ── */
+#dcs-add-currency{background:var(--dcs-primary);border:1px solid var(--dcs-primary-dark);color:#fff;border-radius:6px;font-weight:500;font-size:13px;padding:5px 14px;cursor:pointer;line-height:1.6;box-shadow:0 1px 2px rgba(37,99,235,.18);transition:background .15s}
+#dcs-add-currency:hover{background:var(--dcs-primary-dark)}
+#dcs-add-currency:disabled,#dcs-add-currency[disabled]{background:#94a3b8!important;border-color:#64748b!important;color:#fff!important;cursor:not-allowed!important;opacity:.6;box-shadow:none!important}
+.dcs-admin .button{border-radius:6px}
+.dcs-admin .button-primary{border-radius:6px;background:var(--dcs-primary)!important;border-color:var(--dcs-primary-dark)!important;box-shadow:0 1px 2px rgba(37,99,235,.18)!important}
+.dcs-admin .button-primary:hover{background:var(--dcs-primary-dark)!important;border-color:var(--dcs-primary-dark)!important}
+
+/* ── Remove row button ── */
+.dcs-remove{color:#ef4444!important;background:transparent!important;border:1px solid #fca5a5!important;border-radius:4px;padding:2px 8px;font-size:12px;cursor:pointer;transition:background .1s}
+.dcs-remove:hover{background:#fef2f2!important;color:#dc2626!important}
+
+/* ── Form table ── */
+.dcs-card .form-table th{padding-left:0;color:#374151;font-weight:500;font-size:13px}
+.dcs-card .form-table td{padding-left:0}
+
+/* ── Misc ── */
+.dcs-inline{margin-right:20px}
+.dcs-fixed-wrap>p{padding-left:12px}
+.dcs-variation-fixed{margin-top:8px}
+.dcs-admin .notice{border-radius:6px;margin:12px 0}
+.dcs-admin input[name$="[base_currency]"]{text-transform:uppercase;font-weight:600;letter-spacing:.05em}
+.dcs-admin a.button{border-radius:6px}
+
+/* ── Form elements ── */
+.dcs-admin input[type="text"],.dcs-admin input[type="number"],.dcs-admin input[type="email"],.dcs-admin input[type="url"],.dcs-admin select{border-color:var(--dcs-border)!important;border-radius:5px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;transition:border-color .15s,box-shadow .15s!important;color:var(--dcs-text)!important;font-size:13px!important}
+.dcs-admin input[type="text"]:focus,.dcs-admin input[type="number"]:focus,.dcs-admin input[type="email"]:focus,.dcs-admin select:focus{border-color:var(--dcs-primary)!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important;outline:none!important}
+.dcs-admin textarea{border-color:var(--dcs-border)!important;border-radius:6px!important;font-size:13px!important;padding:8px 10px!important;margin-top:6px;resize:vertical;min-height:72px;transition:border-color .15s,box-shadow .15s!important}
+.dcs-admin textarea:focus{border-color:var(--dcs-primary)!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important;outline:none!important}
+.dcs-admin label{font-size:13px;color:var(--dcs-text)}
+
+/* ── Form table ── */
+.dcs-card .form-table{margin:0}
+.dcs-card .form-table th{padding:14px 20px 14px 0;color:#374151;font-weight:500;font-size:13px;vertical-align:top;width:220px}
+.dcs-card .form-table td{padding:12px 0}
+.dcs-card .form-table tr{border-bottom:1px solid var(--dcs-border)}
+.dcs-card .form-table tr:last-child{border-bottom:none}
+.dcs-card h3{font-size:.9rem;font-weight:600;color:var(--dcs-text);margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--dcs-border)}
+
+/* ── Disabled currency row ── */
+.dcs-row-disabled td{opacity:.42;pointer-events:none}
+.dcs-row-disabled td:first-child{opacity:1;pointer-events:auto}
+
+/* ── Table scrollbar ── */
+.dcs-scroll::-webkit-scrollbar{height:6px}
+.dcs-scroll::-webkit-scrollbar-track{background:var(--dcs-surface);border-radius:3px}
+.dcs-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+.dcs-scroll::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+
+/* ── Submit area ── */
+.dcs-admin p.submit{border-top:1px solid var(--dcs-border);margin-top:8px;padding-top:16px;padding-bottom:0}
+
+/* ── Notices ── */
+.dcs-admin .notice{border-radius:0 6px 6px 0;margin:16px 0}
+.dcs-admin .notice-success{border-left-color:var(--dcs-success)!important}
+.dcs-admin .notice-error{border-left-color:var(--dcs-danger)!important}
+.dcs-admin .notice-info{border-left-color:var(--dcs-primary)!important}
+
+/* ── WP widefat table (checkout gateways) ── */
+.dcs-card table.widefat{border:1px solid var(--dcs-border);border-radius:var(--dcs-radius);border-collapse:separate;border-spacing:0;margin:0;width:100%}
+.dcs-card table.widefat th{background:var(--dcs-surface);color:#475569;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid var(--dcs-border)}
+.dcs-card table.widefat td{padding:9px 14px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.dcs-card table.widefat tr:last-child td{border-bottom:none}
+.dcs-card table.widefat.striped>tbody>tr:nth-child(odd)>td{background:transparent}
+.dcs-card table.widefat tbody tr:hover td{background:#fafbfc}
+
+/* ── Shortcodes list ── */
+.dcs-sc-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dcs-sc-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--dcs-surface);border:1px solid var(--dcs-border);border-radius:8px}
+.dcs-sc-item code{flex-shrink:0}
+.dcs-sc-item span{color:var(--dcs-muted);font-size:12.5px}
+
+
+/* ── Cell inline row layout ── */
+.dcs-cell-row{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-width:0}
+.dcs-api-badge{display:inline-block;font-size:10px;font-family:"SF Mono","Fira Code",ui-monospace,monospace;color:var(--dcs-primary);background:var(--dcs-primary-bg);border:1px solid rgba(37,99,235,.18);border-radius:4px;padding:1px 5px;white-space:nowrap;letter-spacing:0;line-height:1.5;flex-shrink:0}
+/* Checkbox column: center */
+.dcs-scroll table td:first-child,.dcs-scroll table th:first-child{text-align:center;vertical-align:middle;width:36px}
+/* Keep cells vertically centered and compact */
+.dcs-scroll table td{vertical-align:middle}
+
+/* ── Card h2 accent ── */
+.dcs-card h2{position:relative;padding-left:12px}
+.dcs-card h2::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:80%;background:var(--dcs-primary);border-radius:2px}
+
+/* ── Rate bar (base currency + update + last update inline) ── */
+.dcs-rate-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding:10px 16px;background:var(--dcs-surface);border:1px solid var(--dcs-border);border-radius:8px}
+.dcs-rate-field{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--dcs-text);margin:0;white-space:nowrap}
+.dcs-rate-field input{width:72px!important;text-transform:uppercase!important;font-weight:700!important;letter-spacing:.05em!important;text-align:center}
+.dcs-update-btn{display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap}
+.dcs-rate-sep{flex:1;min-width:20px}
+.dcs-rate-time{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--dcs-muted);white-space:nowrap}
+.dcs-rate-bar .dashicons{font-size:14px!important;width:14px!important;height:14px!important;line-height:1!important;vertical-align:middle}
